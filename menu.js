@@ -1,160 +1,149 @@
 "use strict";
 
-// Az eredeti navigáció működése a helyi HTML-fájlokban.
-const desktop = document.querySelector("#menu-fomenu");
-const mobile = document.querySelector("#menu-fomenu-mobile");
-const drawer = document.querySelector(".left-off-canvas-menu");
-const menuButton = document.querySelector(".left-off-canvas-toggle");
-const closeButton = document.querySelector("#exit-off-canvas");
-const archive = document.querySelector("#almenu .dropdown-toggle");
+// Ugyanaz a menü működik érintéssel, billentyűzettel és egérrel.
+const fejléc = document.querySelector(".mp-fejlec");
+const menü = fejléc.querySelector(".mp-menu");
+const mobilGomb = menü.querySelector(".mp-mobil");
+const csoportok = [...menü.querySelectorAll(".mp-csoport")];
+const mobil = matchMedia("(max-width: 900px)");
+document.documentElement.classList.add("mp-js");
 
-function setOpen(control, open) {
-  control?.setAttribute("aria-expanded", String(open));
+function bezár(kivétel) {
+  for (const elem of csoportok) {
+    if (elem === kivétel) continue;
+    elem.open = false;
+    for (const belső of elem.querySelectorAll("details")) belső.open = false;
+  }
 }
 
-function isOpen(control) {
-  return control.getAttribute("aria-expanded") === "true";
+function mobilMenü(látszik) {
+  mobilGomb.setAttribute("aria-expanded", String(látszik));
+  if (!látszik) bezár();
 }
 
-// A régi sablonban néhány gomb div vagy span elem.
-function button(element, label, action) {
-  element.setAttribute("role", "button");
-  element.tabIndex = 0;
-  element.setAttribute("aria-label", label);
-  element.addEventListener("click", action);
-  element.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      element.click();
+mobilGomb.addEventListener("click", () => mobilMenü(mobilGomb.getAttribute("aria-expanded") !== "true"));
+mobil.addEventListener("change", () => mobilMenü(false));
+
+for (const csoport of csoportok) {
+  let időzítő;
+  let rámutatás = false;
+  const cím = csoport.querySelector("summary");
+
+  csoport.addEventListener("pointerenter", esemény => {
+    if (mobil.matches || esemény.pointerType !== "mouse" || csoport.open) return;
+    időzítő = setTimeout(() => {
+      bezár(csoport);
+      csoport.open = true;
+      rámutatás = true;
+    }, 140);
+  });
+  csoport.addEventListener("pointerleave", esemény => {
+    clearTimeout(időzítő);
+    if (!mobil.matches && esemény.pointerType === "mouse" && rámutatás) {
+      csoport.open = false;
+      rámutatás = false;
+    }
+  });
+  cím.addEventListener("click", esemény => {
+    clearTimeout(időzítő);
+    bezár(csoport);
+    // A már látható menüt az első kattintás rögzíti.
+    if (rámutatás && csoport.open && esemény.detail > 0) esemény.preventDefault();
+    rámutatás = false;
+  });
+  cím.addEventListener("keydown", esemény => {
+    if (esemény.key !== "ArrowDown") return;
+    esemény.preventDefault();
+    bezár(csoport);
+    csoport.open = true;
+    csoport.querySelector(".mp-lista").querySelector("a, summary").focus();
+  });
+}
+
+for (const link of menü.querySelectorAll("a")) {
+  if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
+}
+document.addEventListener("click", esemény => {
+  if (!menü.contains(esemény.target)) mobilMenü(false);
+});
+menü.addEventListener("focusout", esemény => {
+  if (esemény.relatedTarget && !menü.contains(esemény.relatedTarget)) mobilMenü(false);
+});
+document.addEventListener("keydown", esemény => {
+  if (esemény.key !== "Escape") return;
+  const nyitott = esemény.target.closest(".mp-menu details[open]") || menü.querySelector("details[open]");
+  if (nyitott) {
+    nyitott.open = false;
+    nyitott.querySelector("summary").focus();
+  } else if (mobilGomb.getAttribute("aria-expanded") === "true") {
+    mobilMenü(false);
+    mobilGomb.focus();
+  }
+});
+
+// A címlapi könyvjelző csak a böngészőben tárolja az olvasó választását.
+const jelző = document.querySelector(".mp-konyvjelzo");
+if (jelző) {
+  const név = "pszichoterapia.2026.4.ars-poetica";
+  const állapot = document.querySelector(".mp-jelzes");
+  let törlés;
+  function frissít(mentve) {
+    jelző.setAttribute("aria-pressed", String(mentve));
+    jelző.title = mentve ? "Könyvjelző eltávolítása" : "Interjú mentése";
+    jelző.setAttribute("aria-label", jelző.title);
+  }
+  try { frissít(localStorage.getItem(név) === "1"); } catch { frissít(false); }
+  jelző.addEventListener("click", () => {
+    const mentve = jelző.getAttribute("aria-pressed") !== "true";
+    frissít(mentve);
+    állapot.textContent = mentve ? "Interjú megjelölve" : "Könyvjelző eltávolítva";
+    try {
+      if (mentve) localStorage.setItem(név, "1");
+      else localStorage.removeItem(név);
+    } catch { if (mentve) állapot.textContent = "Megjelölve erre a megnyitásra"; }
+    clearTimeout(törlés);
+    törlés = setTimeout(() => { állapot.textContent = ""; }, 2400);
+  });
+}
+
+// A helyben megőrzött aloldalak oldalsó navigációja és lenyíló szövegei.
+function kapcsoló(elem, cím, váltás) {
+  if (!elem) return;
+  elem.setAttribute("role", "button");
+  elem.tabIndex = 0;
+  elem.setAttribute("aria-label", cím);
+  elem.setAttribute("aria-expanded", "false");
+  elem.addEventListener("click", () => {
+    const nyitva = elem.getAttribute("aria-expanded") !== "true";
+    elem.setAttribute("aria-expanded", String(nyitva));
+    váltás?.(nyitva);
+  });
+  elem.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      elem.click();
     }
   });
 }
-
-function closeMenus(root) {
-  for (const link of root.querySelectorAll('a[aria-expanded="true"]')) {
-    setOpen(link, false);
-  }
-}
-
-function openMenu(link) {
-  closeMenus(link.parentElement.parentElement);
-  setOpen(link, true);
-}
-
-// Egérrel, érintéssel és billentyűzettel is használható almenük.
-for (const link of document.querySelectorAll(".sm .menu-item-has-children > a")) {
-  const item = link.parentElement;
-  setOpen(link, false);
-
-  if (desktop.contains(link)) {
-    item.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse") openMenu(link);
-    });
-
-    item.addEventListener("pointerleave", event => {
-      if (event.pointerType === "mouse") closeMenus(item);
-    });
-  }
-
-  link.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (isOpen(link) && link.getAttribute("href") !== "#") return;
-    event.preventDefault();
-    if (isOpen(link)) closeMenus(item);
-    else openMenu(link);
-  });
-
-  link.addEventListener("keydown", event => {
-    if (event.key === "ArrowDown" || event.key === " ") {
-      event.preventDefault();
-      openMenu(link);
-      item.querySelector(".sub-menu a").focus();
-    }
+const tartalomMenü = document.querySelector("#almenu .dropdown-toggle");
+kapcsoló(tartalomMenü, "Navigáció");
+document.addEventListener("click", e => {
+  if (!e.target.closest("#almenu")) tartalomMenü?.setAttribute("aria-expanded", "false");
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") tartalomMenü?.setAttribute("aria-expanded", "false");
+});
+for (const gomb of document.querySelectorAll(".btn-more")) {
+  const csoport = gomb.closest(".slide-down-container");
+  const részek = csoport ? csoport.querySelectorAll(".slide-down-content")
+    : [gomb.closest("p")?.nextElementSibling].filter(Boolean);
+  kapcsoló(gomb, "Bővebben", nyitva => {
+    for (const rész of részek) rész.classList.toggle("nyitva", nyitva);
   });
 }
-
-desktop.addEventListener("focusout", event => {
-  if (!desktop.contains(event.relatedTarget)) closeMenus(desktop);
-});
-
-// Mobilmenü és az oldal saját navigációja.
-function showDrawer(open) {
-  document.querySelector("#main").classList.toggle("move-right", open);
-  drawer.inert = !open;
-  setOpen(menuButton, open);
-  if (open) closeButton.focus({ preventScroll: true });
-  else {
-    closeMenus(mobile);
-    menuButton.focus({ preventScroll: true });
-  }
-}
-
-drawer.inert = true;
-setOpen(menuButton, false);
-menuButton.addEventListener("click", event => {
-  event.preventDefault();
-  showDrawer(true);
-});
-button(closeButton, "Főmenü bezárása", () => showDrawer(false));
-window.matchMedia("(min-width: 64.0625em)").addEventListener("change", event => {
-  if (event.matches && isOpen(menuButton)) showDrawer(false);
-});
-if (archive) button(archive, "Navigáció", () => setOpen(archive, !isOpen(archive)));
-
-// A keresőmező a helyi lapszámok és aloldalak között keres.
-for (const form of document.querySelectorAll(".searchform")) {
-  const toggle = form.previousElementSibling;
-  setOpen(toggle, false);
-  toggle.setAttribute("aria-controls", form.id);
-  button(toggle, "Keresés", () => {
-    const open = form.classList.toggle("nyitva");
-    setOpen(toggle, open);
-    if (open) form.querySelector("input").focus();
-  });
-}
-
-// A Műfajok oldalon egy gombhoz több bekezdés és lista is tartozhat.
-for (const more of document.querySelectorAll(".btn-more")) {
-  const section = more.closest(".slide-down-container");
-  const parts = section
-    ? section.querySelectorAll(".slide-down-content")
-    : [more.closest("p")?.nextElementSibling].filter(Boolean);
-
-  setOpen(more, false);
-  button(more, "Bővebben", () => {
-    const open = !isOpen(more);
-    setOpen(more, open);
-    for (const part of parts) part.classList.toggle("nyitva", open);
-  });
-}
-
-document.addEventListener("click", event => {
-  if (!desktop.contains(event.target)) closeMenus(desktop);
-  if (!event.target.closest("#almenu")) setOpen(archive, false);
-  for (const form of document.querySelectorAll(".searchform.nyitva")) {
-    if (!form.parentElement.contains(event.target)) form.previousElementSibling.click();
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-  const search = document.querySelector(".searchform.nyitva");
-  if (search) {
-    search.previousElementSibling.click();
-    search.previousElementSibling.focus();
-    return;
-  }
-  const parentLink = event.target.closest(".sub-menu")?.previousElementSibling;
-  if (parentLink) parentLink.closest(".sm > li").querySelector("a").focus();
-  closeMenus(desktop);
-  setOpen(archive, false);
-  if (isOpen(menuButton)) showDrawer(false);
-});
-
-// Közvetlenül megnyitott fájlnál a visszalépéshez az eredeti szülőoldal szolgál.
-document.querySelector(".back")?.addEventListener("click", event => {
-  if (history.length > 1 && !event.ctrlKey && !event.metaKey) {
-    event.preventDefault();
+document.querySelector(".back")?.addEventListener("click", e => {
+  if (history.length > 1 && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    e.preventDefault();
     history.back();
   }
 });
