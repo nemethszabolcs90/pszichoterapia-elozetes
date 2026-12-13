@@ -1,0 +1,341 @@
+/* Pszichoterápia — a folyóirat közös arculata.
+   A hasábok, a töréspontok és a térközök az eredeti sablonból jönnek. */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("betuk/DMSans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url("betuk/Newsreader.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url("betuk/Newsreader-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --papir: #f7f5f0;
+  --vilagos: #fffdf9;
+  --homok: #e7dfd4;
+  --vonal: #b5aba1;
+  --bordo: #572c38;
+  --borvoros: #75394c;
+  --tinta: #262626;
+  --szurke: #5d5d5d;
+  --szoveg: "DM Sans", Arial, sans-serif;
+  --cim: Newsreader, Georgia, serif;
+}
+
+body, body * {
+  font-family: var(--szoveg);
+}
+
+html, body {
+  background: var(--papir);
+  color: var(--tinta);
+}
+
+::selection {
+  color: var(--bordo);
+  background: var(--homok);
+}
+
+body :focus-visible {
+  outline: 2px solid var(--borvoros);
+  outline-offset: 3px;
+}
+
+body a {
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+/* A felirat az eredeti logó helyén és méretkeretében jelenik meg. */
+#header #mentalport {
+  opacity: 0;
+}
+
+#header #logo-container > a > div::before {
+  content: "Pszichoterápia";
+  position: absolute;
+  inset: 0 0 40%;
+  display: grid;
+  place-items: center;
+  font-size: min(3.55vw, 43px);
+  font-weight: 610;
+  letter-spacing: .212em;
+  text-indent: .212em;
+  text-transform: uppercase;
+  color: var(--bordo);
+}
+
+#header #logo-container h2 {
+  width: 100%;
+  color: var(--szurke);
+  background: transparent;
+  text-align: center;
+  font: 420 15px/1.55 var(--szoveg);
+  text-wrap: balance;
+}
+
+/* A fejléc három eredeti hivatkozása */
+#header .btn-pszichoterapia {
+  color: var(--vilagos);
+  background: var(--bordo);
+  border-radius: 5px;
+  box-shadow: none;
+  transition: background-color .18s, color .18s;
+}
+
+#header .btn-pszichoterapia.bg-blue {
+  color: var(--bordo);
+  background: var(--homok);
+}
+
+#header > div:last-child .btn-pszichoterapia {
+  color: var(--bordo);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--vonal);
+}
+
+#header .btn-pszichoterapia span {
+  color: inherit;
+  font-weight: 620;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: .05em;
+  text-wrap: balance;
+  text-indent: 0 !important;
+}
+
+#header > div .btn-pszichoterapia:is(:hover, :focus-visible) {
+  color: var(--vilagos);
+  background: var(--borvoros);
+  box-shadow: none;
+}
+
+/* Főmenü és lenyíló menük */
+nav#nav-container {
+  background: var(--papir);
+  box-shadow: inset 0 1px var(--vonal), inset 0 -1px var(--vonal);
+}
+
+#menu-fomenu > li {
+  border-color: transparent;
+  background: transparent;
+}
+
+#menu-fomenu > li::before {
+  display: none;
+}
+
+nav#nav-container #menu-container .sm a {
+  background: transparent;
+  color: var(--tinta);
+  font: 550 clamp(13px, 1.26vw, 15px)/1.34 var(--szoveg);
+  text-shadow: none;
+  transition: color .16s, background-color .16s;
+}
+
+nav#nav-container #menu-fomenu > li > a {
+  display: grid;
+  align-content: center;
+  padding: 0 !important;
+  margin: 0;
+  height: 60px !important;
+  border-radius: 0;
+}
+
+nav#nav-container #menu-container .menu-item-3841 > a {
+  color: var(--bordo);
+  box-shadow: inset 0 -2px var(--bordo);
+}
+
+nav#nav-container #menu-container .sm li > a:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--homok);
+  color: var(--bordo);
+}
+
+nav#nav-container #menu-fomenu .sub-menu .current-page-ancestor {
+  background: #f1ebe3;
+}
+
+nav#nav-container #menu-fomenu .sub-menu li {
+  border-color: var(--homok);
+}
+
+nav#nav-container #menu-fomenu .sub-menu {
+  background: var(--vilagos);
+  border-top: 2px solid var(--bordo);
+  box-shadow: 0 7px 22px #3e253019, 0 0 0 1px #572c3812;
+}
+
+nav#nav-container #menu-container div ul li > .sub-menu .menu-item-has-children > a::after {
+  content: "›";
+  font: 500 20px/1 var(--szoveg);
+  color: var(--bordo);
+}
+
+#site .icon-magnifier {
+  color: var(--bordo);
+  background: transparent;
+}
+
+#site .icon-magnifier:hover {
+  background: var(--homok) !important;
+}
+
+#site .search-field {
+  background: var(--vilagos) !important;
+  color: var(--tinta);
+  border-color: var(--vonal);
+  box-shadow: none;
+}
+
+/* Morzsamenü, oldalcím és archívum */
+#site .breadcrumb-continer,
+#site .breadcrumb-continer a {
+  color: var(--szurke) !important;
+}
+
+#site .breadcrumb-continer > span:last-child,
+#site .breadcrumb-continer a:hover {
+  color: var(--bordo) !important;
+}
+
+.subpage-title h1 {
+  font: 530 34px/33.6px var(--cim);
+  color: var(--bordo);
+  letter-spacing: -.025em;
+}
+
+.subpage-header {
+  border-color: transparent;
+  box-shadow: 0 -1px var(--vonal) inset;
+}
+
+.subpage-content-right {
+  color: var(--tinta);
+  border-color: transparent;
+  box-shadow: 0 -3px 0 -1px var(--bordo);
+}
+
+#almenu #sidebar-list li a {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--tinta);
+}
+
+#almenu #sidebar-list .children a {
+  font-weight: 450;
+  letter-spacing: .006em;
+  color: var(--szurke);
+}
+
+#almenu #sidebar-list li.current_page_item > a,
+#almenu #sidebar-list li > a:hover {
+  color: var(--borvoros);
+  text-decoration: underline;
+}
+
+#almenu .dropdown-toggle {
+  color: var(--bordo);
+}
+
+/* Az eredeti szöveg és a WordPressben megadott színek */
+#site .subpage-content-right [style*="color"] {
+  color: inherit !important;
+}
+
+#site .subpage-content-right a:where(:not(.breadcrumb-continer a)),
+#site .subpage-content-right .btn-more,
+#site .pum-content a {
+  color: var(--bordo) !important;
+}
+
+#site .subpage-content-right a:hover,
+#site .subpage-content-right .btn-more:hover {
+  color: var(--borvoros) !important;
+  text-decoration: underline;
+}
+
+.subpage-content-right :is(b, strong) {
+  font-weight: 590;
+}
+
+.subpage-content-right > p:first-child[align="center"] b {
+  color: var(--bordo);
+  font: 600 20px/24px var(--cim);
+  letter-spacing: .018em;
+}
+
+.subpage-content-right > p[align="center"] u,
+.subpage-content-right .back {
+  color: var(--bordo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+.subpage-content-right .back {
+  font-weight: 540;
+}
+
+.subpage-content-right h3,
+.pum-content strong {
+  color: var(--bordo);
+  font: 550 24px/1.3 var(--cim);
+}
+
+/* Lábléc és mobilmenü */
+#site-footer {
+  border-color: var(--vonal);
+  background: var(--homok);
+}
+
+#site-footer #copyright,
+#site-footer #copyright a {
+  color: var(--bordo);
+  font-weight: 500;
+}
+
+.left-off-canvas-menu {
+  background: var(--papir);
+  border-right: 1px solid var(--vonal);
+}
+
+#site #exit-off-canvas,
+.left-off-canvas-menu .highlighted-menu-item a,
+#menu-fomenu-mobile a {
+  color: var(--bordo);
+  text-shadow: none;
+}
+
+#menu-fomenu-mobile .sub-menu a {
+  color: var(--szurke);
+}
+
+@media (max-width: 64em) {
+  .subpage-title h1 {
+    font-size: clamp(24px, 8vw, 34px);
+  }
+
+  #header #logo-container > a > div::before {
+    font-size: min(7vw, 43px);
+  }
+
+  #header #logo-container h2 {
+    font-size: clamp(13px, 3.75vw, 15px);
+  }
+}

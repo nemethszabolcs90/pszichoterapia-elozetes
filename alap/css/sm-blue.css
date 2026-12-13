@@ -1,0 +1,302 @@
+.sm-blue {
+  background: transparent;
+}
+.sm-blue a, .sm-blue a:hover, .sm-blue a:focus, .sm-blue a:active {
+  /*padding: 10px 20px;*/
+  /* make room for the toggle button (sub indicator) */
+  /*padding-right: 58px;*/
+  background: #9c7754;
+  color: white;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+.sm-blue a.current {
+  background: #006892;
+  color: white;
+}
+.sm-blue a.disabled {
+  color: #a1d1e8;
+}
+.sm-blue a span.sub-arrow {
+  display: none;
+}
+.sm-blue ul {
+  background: white;
+}
+.sm-blue ul ul {
+  background: rgba(102, 102, 102, 0.1);
+}
+.sm-blue ul a, .sm-blue ul a:hover, .sm-blue ul a:focus, .sm-blue ul a:active {
+  background: transparent;
+  color: #9c7754;
+  font-size: 16px;
+  text-shadow: none;
+  border-left: 8px solid transparent;
+}
+.sm-blue ul a.current {
+  background: #006892;
+  color: white;
+}
+.sm-blue ul a.disabled {
+  color: #b3b3b3;
+}
+.sm-blue ul ul a,
+.sm-blue ul ul a:hover,
+.sm-blue ul ul a:focus,
+.sm-blue ul ul a:active {
+  border-left: 16px solid transparent;
+}
+.sm-blue ul ul ul a,
+.sm-blue ul ul ul a:hover,
+.sm-blue ul ul ul a:focus,
+.sm-blue ul ul ul a:active {
+  border-left: 24px solid transparent;
+}
+.sm-blue ul ul ul ul a,
+.sm-blue ul ul ul ul a:hover,
+.sm-blue ul ul ul ul a:focus,
+.sm-blue ul ul ul ul a:active {
+  border-left: 32px solid transparent;
+}
+.sm-blue ul ul ul ul ul a,
+.sm-blue ul ul ul ul ul a:hover,
+.sm-blue ul ul ul ul ul a:focus,
+.sm-blue ul ul ul ul ul a:active {
+  border-left: 40px solid transparent;
+}
+.sm-blue ul li {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+.sm-blue ul li:first-child {
+  border-top: 0;
+}
+.sm-blue ul li:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  /* Switch to desktop layout
+  -----------------------------------------------
+     These transform the menu tree from
+     collapsible to desktop (navbar + dropdowns)
+  -----------------------------------------------*/
+  /* start... (it's not recommended editing these rules) */
+  .sm-blue ul {
+    position: absolute;
+    width: 12em;
+  }
+
+  .sm-blue li {
+    float: left;
+  }
+
+  .sm-blue.sm-rtl li {
+    float: right;
+  }
+
+  .sm-blue ul li, .sm-blue.sm-rtl ul li, .sm-blue.sm-vertical li {
+    float: none;
+  }
+
+  .sm-blue a {
+    white-space: nowrap;
+  }
+
+  .sm-blue ul a, .sm-blue.sm-vertical a {
+    white-space: normal;
+  }
+
+  .sm-blue .sm-nowrap > li > a, .sm-blue .sm-nowrap > li > :not(ul) a {
+    white-space: nowrap;
+  }
+
+  /* ...end */
+  .sm-blue {
+    background: transparent;
+  }
+  .sm-blue a {
+    background: transparent;
+    color: white;    
+  }
+  .sm-blue a:hover, .sm-blue a:focus, .sm-blue a:active, .sm-blue a.highlighted {
+    /*padding: 13px 24px;*/
+    background: #9c7754;
+    color: white;
+  }
+  .sm-blue > li > a:hover, .sm-blue > li > a:focus, .sm-blue > li > a:active, .sm-blue > li > a.highlighted {
+    background: #9c7754;
+    height: 65px !important;
+    margin-top: -5px;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+  }
+  .sm-blue > li:first-child > a:hover,
+  .sm-blue > li:first-child > a:focus,
+  .sm-blue > li:first-child > a:active,
+  .sm-blue > li:first-child > a.highlighted,
+  .sm-blue > li:nth-child(2) > a:hover,
+  .sm-blue > li:nth-child(2) > a:focus,
+  .sm-blue > li:nth-child(2) > a:active,
+  .sm-blue > li:nth-child(2) > a.highlighted,
+  .sm-blue > li:nth-child(5) > a:hover,
+  .sm-blue > li:nth-child(5) > a:focus,
+  .sm-blue > li:nth-child(5) > a:active,
+  .sm-blue > li:nth-child(5) > a.highlighted,
+  .sm-blue > li:last-child > a:hover,
+  .sm-blue > li:last-child > a:focus,
+  .sm-blue > li:last-child > a:active,
+  .sm-blue > li:last-child > a.highlighted {
+    padding-top: 25px !important;
+  }
+  .sm-blue > li:nth-child(3) > a:hover,
+  .sm-blue > li:nth-child(3) > a:focus,
+  .sm-blue > li:nth-child(3) > a:active,
+  .sm-blue > li:nth-child(3) > a.highlighted,
+  .sm-blue > li:nth-child(4) > a:hover,
+  .sm-blue > li:nth-child(4) > a:focus,
+  .sm-blue > li:nth-child(4) > a:active,
+  .sm-blue > li:nth-child(4) > a.highlighted,
+  .sm-blue > li:nth-child(6) > a:hover,
+  .sm-blue > li:nth-child(6) > a:focus,
+  .sm-blue > li:nth-child(6) > a:active,
+  .sm-blue > li:nth-child(6) > a.highlighted,
+  .sm-blue > li:nth-child(7) > a:hover,
+  .sm-blue > li:nth-child(7) > a:focus,
+  .sm-blue > li:nth-child(7) > a:active,
+  .sm-blue > li:nth-child(7) > a.highlighted {
+    padding-top: 15px !important;
+  }
+  .sm-blue a:hover, .sm-blue a:focus, .sm-blue a:active, .sm-blue a.highlighted {
+    background: #9c7754;
+  }  
+  .sm-blue a.current {
+    background: #9c7754;
+    color: white;
+  }
+  .sm-blue a.disabled {
+    background: #9c7754;
+    color: #a1d1e8;
+  }
+  .sm-blue a span.sub-arrow {
+    display: none;
+  }
+  .sm-blue a.highlighted span.sub-arrow:before {
+    display: none;
+  }
+  .sm-blue > li {
+    border-left: 1px solid #fff;
+  }
+  /*.sm-blue > li:first-child {
+    border-left: 0;
+  }*/
+  .sm-blue > li:last-child {
+    border-right: 1px solid #fff;
+  }
+  .sm-blue ul {
+    /*border: 1px solid #a8a8a8;*/
+    /*border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #4b433a;
+    border-bottom: 1px solid #4b433a;*/
+    -moz-box-shadow: 1px 1px 2px 0px #4b433a, 0px 0px 1px 0px #e6ddd4;
+    -webkit-box-shadow: 1px 1px 2px 0px #4b433a, 0px 0px 1px 0px #e6ddd4;
+    box-shadow: 1px 1px 2px 0px #4b433a, 0px 0px 1px 0px #e6ddd4;
+    padding: 7px 0;
+    background: white;
+  }
+  .sm-blue ul ul {
+    background: white;
+  }
+  .sm-blue ul a, .sm-blue ul a:hover, .sm-blue ul a:focus, .sm-blue ul a:active, .sm-blue ul a.highlighted {
+    border: 0 !important;
+    /*padding: 9px 23px;*/
+    padding: 9px 34px 9px 20px;
+    background: #9c7754;
+    color: #fff;
+  }
+  .sm-blue ul a:hover, .sm-blue ul a:focus, .sm-blue ul a:active, .sm-blue ul a.highlighted {
+    background: #fff;
+    color: #9c7754;
+  }
+  /*.sm-blue > li:hover:before {
+    background-color: #9c7754;
+    content: "";
+    display: block;
+    height: 8px;
+    position: absolute;
+    top: -5px;
+    width: 100%;
+    border-radius: 3px;
+    left: 0;
+  }*/
+  .sm-blue ul a.current {
+    background: #006892;
+    color: white;
+  }
+  .sm-blue ul a.disabled {
+    background: white;
+    color: #b3b3b3;
+  }
+  .sm-blue ul a span.sub-arrow {
+    display: none;
+  }
+  .sm-blue ul li {
+    border: 0;
+    border-bottom: 1px solid #93969e;
+  }
+  .sm-blue span.scroll-up,
+  .sm-blue span.scroll-down {
+    position: absolute;
+    display: none;
+    visibility: hidden;
+    overflow: hidden;
+    background: white;
+    height: 20px;
+  }
+  .sm-blue span.scroll-up-arrow, .sm-blue span.scroll-down-arrow {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    margin-left: -8px;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    border-width: 8px;
+    border-style: dashed dashed solid dashed;
+    border-color: transparent transparent #9c7754 transparent;
+  }
+  .sm-blue span.scroll-down-arrow {
+    top: 6px;
+    border-style: solid dashed dashed dashed;
+    border-color: #9c7754 transparent transparent transparent;
+  }
+  .sm-blue.sm-rtl.sm-vertical a span.sub-arrow {
+    display: none;
+  }
+  .sm-blue.sm-rtl > li:first-child {
+    border-left: 1px solid #9c7754;
+  }
+  .sm-blue.sm-rtl > li:last-child {
+    border-left: 0;
+  }
+  .sm-blue.sm-rtl ul a span.sub-arrow {
+    display: none;
+  }
+  .sm-blue.sm-vertical {
+    -webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    -moz-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+  .sm-blue.sm-vertical a {
+    padding: 9px 23px;
+  }
+  .sm-blue.sm-vertical a span.sub-arrow {
+    display: none;
+  }
+  .sm-blue.sm-vertical > li {
+    border-left: 0 !important;
+  }
+  .sm-blue.sm-vertical ul a {
+    padding: 9px 23px;
+  }
+}
