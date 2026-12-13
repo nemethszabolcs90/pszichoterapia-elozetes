@@ -1,5 +1,15 @@
 "use strict";
 
+// A GitHub Pages előnézetben korábban az index.html egy konferenciaoldal volt.
+// A helyi HTML-ek és az eredeti WordPress- vagy külső címek változatlanok maradnak.
+if (location.hostname.endsWith(".github.io")) {
+  const kiadás = new URL(document.currentScript.src).searchParams.get("v");
+  for (const link of document.querySelectorAll('a[href*=".html"]')) {
+    if (!kiadás || link.origin !== location.origin || link.search) continue;
+    if (link.pathname.endsWith(".html")) link.search = "?v=" + kiadás;
+  }
+}
+
 // Ugyanaz a menü működik érintéssel, billentyűzettel és egérrel.
 const fejléc = document.querySelector(".mp-fejlec");
 const menü = fejléc.querySelector(".mp-menu");
