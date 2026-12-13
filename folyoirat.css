@@ -47,9 +47,8 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 
 /* Fejléc */
 .mp-eszkozok, .mp-eszkozok > div { display: flex; align-items: center; }
-.mp-eszkozok { justify-content: space-between; padding-top: 20px; font-size: 16px; color: var(--szurke); }
+.mp-eszkozok { justify-content: flex-end; padding-top: 20px; font-size: 16px; color: var(--szurke); }
 .mp-eszkozok > div { gap: 7px; }
-.mp-kiado { text-transform: uppercase; }
 .mp .mp-gomb {
   margin-left: 5px; padding: 8px 13px; font-size: 15px; font-weight: 450;
   color: #fff; background: var(--bordo); border-radius: 7px;
