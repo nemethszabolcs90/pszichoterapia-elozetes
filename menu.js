@@ -9,7 +9,7 @@ const closeButton = document.querySelector("#exit-off-canvas");
 const archive = document.querySelector("#almenu .dropdown-toggle");
 
 function setOpen(control, open) {
-  control.setAttribute("aria-expanded", String(open));
+  control?.setAttribute("aria-expanded", String(open));
 }
 
 function isOpen(control) {
@@ -99,9 +99,9 @@ button(closeButton, "Főmenü bezárása", () => showDrawer(false));
 window.matchMedia("(min-width: 64.0625em)").addEventListener("change", event => {
   if (event.matches && isOpen(menuButton)) showDrawer(false);
 });
-button(archive, "Navigáció", () => setOpen(archive, !isOpen(archive)));
+if (archive) button(archive, "Navigáció", () => setOpen(archive, !isOpen(archive)));
 
-// A keresés az eredeti honlapra küldi a kifejezést.
+// A keresőmező a helyi lapszámok és aloldalak között keres.
 for (const form of document.querySelectorAll(".searchform")) {
   const toggle = form.previousElementSibling;
   setOpen(toggle, false);
@@ -118,7 +118,7 @@ for (const more of document.querySelectorAll(".btn-more")) {
   const section = more.closest(".slide-down-container");
   const parts = section
     ? section.querySelectorAll(".slide-down-content")
-    : [more.closest("p").nextElementSibling];
+    : [more.closest("p")?.nextElementSibling].filter(Boolean);
 
   setOpen(more, false);
   button(more, "Bővebben", () => {

@@ -156,7 +156,7 @@ nav#nav-container #menu-fomenu > li > a {
   border-radius: 0;
 }
 
-nav#nav-container #menu-container .menu-item-3841 > a {
+nav#nav-container #menu-container .aktiv-rovat > a {
   color: var(--bordo);
   box-shadow: inset 0 -2px var(--bordo);
 }
@@ -339,3 +339,208 @@ nav#nav-container #menu-container div ul li > .sub-menu .menu-item-has-children 
     font-size: clamp(13px, 3.75vw, 15px);
   }
 }
+
+/* Folyóirat, évfolyamok és archívum */
+#site #almenucim, #site .evfolyam_tartalom_cim,
+#site .subpage-content-right :is(h1, h2, h4, h5),
+#site .no-results h1, #site .info {
+  color: var(--bordo);
+  font-family: var(--cim);
+}
+
+#site .subpage-content-right h2,
+#site .subpage-content-right h4 {
+  font-weight: 550;
+  line-height: 1.24;
+}
+
+#site .evfolyam_focim {
+  background: var(--bordo);
+  border-radius: 2px;
+}
+
+#site .evfolyam_focim a {
+  color: var(--vilagos) !important;
+  font-weight: 560;
+}
+
+#site .evfolyam_szamok a:hover,
+#site .evfolyam_focim a:hover {
+  text-decoration: underline;
+}
+
+#site .evfolyam_tartalom_cim {
+  font-size: 23px;
+  font-weight: 550;
+}
+
+#site .current-journal img {
+  box-shadow: 0 6px 21px #4628321a;
+}
+
+#site #folyoirat-container a.btn-folyoirat {
+  background: var(--bordo);
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+#site #folyoirat-container a.btn-folyoirat:hover {
+  background: var(--borvoros);
+}
+
+#site #folyoirat-container .btn-folyoirat span {
+  font-weight: 550;
+  letter-spacing: .04em;
+}
+
+#site .sm li:is(.current-menu-item, .current_page_item, .current-menu-ancestor, .current_page_ancestor, .current-menu-parent),
+#site #sidebar-list .current_page_ancestor,
+#site #sidebar-list .current_page_parent {
+  background: transparent;
+}
+
+#site .sm .current-menu-item::before,
+#site .sm .current-menu-ancestor::before,
+#site #sidebar-list .current_page_ancestor::before,
+#site #sidebar-list .current_page_parent::before {
+  display: none;
+}
+
+#site #menu-fomenu .sub-menu .current-menu-item > a,
+#site #menu-fomenu-mobile a[aria-expanded="true"] {
+  color: var(--bordo);
+  background: var(--homok);
+}
+
+#site #menu-fomenu-mobile > .aktiv-rovat > a {
+  font-weight: 650;
+}
+
+#site #menu-fomenu-mobile .sub-menu .sub-menu a {
+  padding-left: 1.2em;
+}
+
+#site .subpage-content-right {
+  overflow-wrap: anywhere;
+}
+
+#site .subpage-content-right .entry,
+#site .subpage-content-right p,
+#site .subpage-content-right [style*="font-family"] {
+  font-family: var(--szoveg) !important;
+}
+
+#site .subpage-content-right img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Eredeti táblázatok és a bemutató űrlapok */
+#site .subpage-content-right table {
+  border-color: var(--vonal);
+  background-color: var(--vilagos);
+  max-width: 100%;
+}
+
+#site .subpage-content-right :is(td, th, tr, tbody) {
+  color: var(--tinta);
+  border-color: var(--homok);
+}
+
+#site .subpage-content-right table :is(thead, th),
+#site .subpage-content-right tr:nth-of-type(even) {
+  background: #f0ebe4;
+}
+
+#site .subpage-content-right .urlap :is(tr, tbody) {
+  background: var(--vilagos);
+}
+
+#site .subpage-content-right :is(input, select, textarea) {
+  accent-color: var(--bordo);
+  border-color: var(--vonal);
+  color: var(--tinta);
+  font-family: var(--szoveg);
+  max-width: 100%;
+}
+
+#site .subpage-content-right :is(input, select, textarea):focus {
+  outline: 1px solid var(--bordo);
+  box-shadow: none;
+}
+
+#site .subpage-content-right :is([type="submit"], .wpcf7-submit) {
+  width: auto !important;
+  height: auto;
+  border: 0;
+  background: var(--bordo) !important;
+  color: var(--vilagos);
+  padding: .8rem 1.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#site .proba-uzenet {
+  color: var(--bordo);
+  background: var(--homok);
+  border-left: 2px solid var(--bordo);
+  padding: .7rem 1rem;
+  text-align: left;
+  font-size: 14px;
+}
+
+#site .proba-uzenet a {
+  text-decoration: underline;
+}
+
+#site .wpcf7 .screen-reader-response,
+#site .wpcf7 [data-name*="captcha"] {
+  display: none;
+}
+
+#site .no-results h1 span,
+#site .no-results a,
+#site .breadcrumb-continer a:hover {
+  color: var(--bordo) !important;
+}
+
+/* Keresési találatok */
+#talalatok article {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--homok);
+}
+
+#talalatok article h3 {
+  margin: 0 0 8px;
+}
+
+#talalatok article p, #talalatok-szama {
+  color: var(--szurke);
+  text-align: left;
+}
+
+@media (max-width: 64em) {
+  #site .subpage-content-right {
+    width: 100%;
+  }
+
+  #site .subpage-content-right table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  #site .subpage-content-right :is(input, select, textarea) {
+    font-size: 16px;
+  }
+
+  #site .subpage-content-right p, #site .subpage-content-right li {
+    text-justify: auto;
+    hyphens: auto;
+  }
+
+  #site .evfolyam {
+    width: 100%;
+  }
+}
+
