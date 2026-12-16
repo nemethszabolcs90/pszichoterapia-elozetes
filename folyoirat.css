@@ -156,19 +156,17 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 .mp-linkek a { color: var(--szurke); padding: 5px 0; }
 .mp-linkek a:first-child { color: var(--bordo); font-weight: 550; }
 .mp-linkek a::after, .mp-rovatok a::after { content: " →"; white-space: nowrap; font-size: .94em; }
-.mp-kep { position: relative; }
-.mp-kep img { width: 100%; aspect-ratio: 1.74; height: auto; object-fit: cover; object-position: 50% 34%; display: block; border-radius: 20px; }
+.mp-interju { border-top: 1px solid var(--halvany); padding-top: 6px; }
+.mp-interju-fej { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mp-mufaj { color: var(--szurke); }
 .mp .mp-konyvjelzo {
-  position: absolute; top: 13px; right: 13px; border-radius: 50%; width: 44px; height: 44px;
-  display: grid; place-items: center; color: white; background: #3a383795;
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border-radius: 50%; color: var(--bordo);
 }
-.mp .mp-konyvjelzo:hover, .mp .mp-konyvjelzo[aria-pressed=true] { color: white; background: var(--bordo); }
+.mp .mp-konyvjelzo:hover { background: var(--homok); }
 .mp .mp-konyvjelzo[aria-pressed=true] path { fill: currentColor; }
-.mp-jelzes:not(:empty) {
-  position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 24px);
-  background: var(--papir); color: var(--bordo); padding: 6px 12px; border-radius: 4px; font-size: 14px;
-}
-.mp-mufaj { color: var(--szurke); margin: 17px 0 6px; }
+.mp-jelzes:not(:empty) { display: inline-block; color: var(--szurke); font-size: 14px; margin-inline-start: 8px; }
+.mp-interju h3 { margin-top: 5px; text-wrap: balance; }
 .mp-interju .mp-kiemelt { margin-top: 12px; font-weight: 460; }
 .mp-rovatok { margin: 18px 0; border-block-end: 1px solid var(--halvany); }
 .mp-rovatok a {
@@ -176,6 +174,9 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
   padding: 13px 0; border-top: 1px solid var(--halvany); font-size: 17px; font-weight: 500;
 }
 .mp-rovatok a::after { color: var(--bordo); }
+@media (min-width: 731px) {
+  .mp-kozelet .mp-rovatok a { padding-block: 21px; }
+}
 .mp-esemeny { background: var(--homok); padding: 16px 6%; }
 .mp-esemeny .mp-ev { color: var(--bordo); font-size: 26px; font-weight: 620; }
 .mp-esemeny h3 { font-size: clamp(18px, 1.65vw, 21px); margin-block: 8px; text-wrap: pretty; }
@@ -250,7 +251,6 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
   .mp .mp-aktualis > span { font-size: 2.28vw; }
   .mp .mp-aktualis small { font-size: 1.65vw; }
   .mp-aktualis time { font-size: 1.85vw; }
-  .mp-kep img { border-radius: 12px; aspect-ratio: 1.36; }
 }
 @media (max-width: 730px) {
   :root { --szelesseg: min(calc(100% - 34px), 580px); }
@@ -285,7 +285,6 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
   .mp-linkek a, .mp-rovatok a, .mp-esemeny-linkek a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 16px; }
   .mp-linkek a { border-bottom: 1px solid var(--halvany); }
   .mp-linkek a:last-child { border: none; }
-  .mp-kep img { aspect-ratio: 1.65; }
   .mp-esemeny { padding: 17px; }
   .mp-evfolyamok { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .mp-lablec { font-size: 14px; padding-block: 15px; margin-top: 24px; }
