@@ -47,8 +47,19 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 
 /* Fejléc */
 .mp-eszkozok, .mp-eszkozok > div { display: flex; align-items: center; }
-.mp-eszkozok { justify-content: flex-end; padding-top: 20px; font-size: 16px; color: var(--szurke); }
+.mp-eszkozok { position: relative; justify-content: flex-end; padding-top: 20px; font-size: 16px; color: var(--szurke); }
 .mp-eszkozok > div { gap: 7px; }
+/* A 616 × 302 képen a balra tolt logó körül 448 × 224 képpontot mutatunk. */
+.mp .mp-intezet {
+  display: block; position: absolute; top: 15px; left: 0;
+  width: clamp(160px, 18vw, 224px); aspect-ratio: 2 / 1;
+  overflow: hidden; mix-blend-mode: multiply;
+}
+.mp-intezet img {
+  display: block; position: absolute; top: -15%; left: -15%;
+  width: 137.5%; height: auto; max-width: none;
+}
+.mp-intezet:hover { filter: contrast(1.15); }
 .mp .mp-gomb {
   margin-left: 5px; padding: 8px 13px; font-size: 15px; font-weight: 450;
   color: #fff; background: var(--bordo); border-radius: 7px;
@@ -232,8 +243,9 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 }
 @media (max-width: 730px) {
   :root { --szelesseg: min(calc(100% - 34px), 580px); }
-  .mp-eszkozok { font-size: 14px; }
-  .mp-eszkozok > div { gap: 5px; }
+  .mp-eszkozok { justify-content: space-between; gap: 10px; font-size: 14px; }
+  .mp .mp-intezet { position: relative; top: auto; width: min(40vw, 168px); min-width: 0; }
+  .mp-eszkozok > div { flex-shrink: 0; white-space: nowrap; gap: 5px; }
   .mp .mp-gomb { font-size: 14px; padding: 8px 10px; }
   .mp-felirat strong { font-size: clamp(21px, 6.8vw, 32px); letter-spacing: .16em; padding-left: .16em; }
   .mp-felirat span { font-size: 14px; margin-top: 7px; }
