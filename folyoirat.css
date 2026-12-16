@@ -72,15 +72,20 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 }
 .mp .mp-gomb:hover { background: var(--borvoros); color: #fff; text-decoration: none; }
 .mp .mp-felirat, .mp .mp-felirat:hover {
-  display: block; width: fit-content; margin: 4px auto 24px;
+  display: block; width: fit-content; max-width: 100%; margin: 2px auto 22px;
   color: var(--szurke); text-align: center; text-decoration: none;
 }
-.mp-felirat strong {
-  display: block; text-transform: uppercase; color: var(--bordo);
-  font-size: clamp(29px, 3.05vw, 40px); line-height: 1.27; font-weight: 620;
-  letter-spacing: .215em; padding-left: .215em;
+/* A cím a borító eredeti Eras ITC Medium felirata. Az alcím szerkeszthető szöveg. */
+.mp-felirat img {
+  display: block; margin-inline: auto; width: clamp(290px, 30vw, 392px);
+  max-width: 100%; height: auto;
 }
-.mp-felirat span { display: block; margin-top: 11px; font-size: clamp(16px, 1.42vw, 18px); text-wrap: balance; }
+.mp-felirat span {
+  display: block; margin-top: 6px;
+  font: 400 clamp(15px, 1.35vw, 17px)/1.2 "Times New Roman", Times, "Liberation Serif", serif;
+  letter-spacing: .015em; text-transform: uppercase; text-wrap: balance;
+  transform: scaleX(.96);
+}
 .mp-menu { position: relative; z-index: 9; border-block: 1px solid var(--vonal); }
 .mp .mp-mobil { display: none; }
 .mp-sav {
@@ -254,8 +259,8 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
   .mp-intezet .mp-kiado { font-size: 13px; }
   .mp-eszkozok > div { flex-shrink: 0; white-space: nowrap; gap: 5px; }
   .mp .mp-gomb { font-size: 14px; padding: 8px 10px; }
-  .mp-felirat strong { font-size: clamp(21px, 6.8vw, 32px); letter-spacing: .16em; padding-left: .16em; }
-  .mp-felirat span { font-size: 14px; margin-top: 7px; }
+  .mp-felirat img { width: min(72vw, 290px); }
+  .mp-felirat span { font-size: clamp(13px, 3.6vw, 15px); margin-top: 7px; }
   .mp .mp-kereses { min-height: 44px; font-size: 16px; }
   .mp-kereses input::placeholder { font-size: 14px; }
   .mp-hasabok, .mp-kapcsolat .mp-kapcsolatok { grid-template-columns: minmax(0, 1fr); gap: 26px; }
