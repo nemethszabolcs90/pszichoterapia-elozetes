@@ -49,10 +49,17 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 .mp-eszkozok, .mp-eszkozok > div { display: flex; align-items: center; }
 .mp-eszkozok { position: relative; justify-content: flex-end; padding-top: 20px; font-size: 16px; color: var(--szurke); }
 .mp-eszkozok > div { gap: 7px; }
-/* A 616 × 302 képen a balra tolt logó körül 448 × 224 képpontot mutatunk. */
 .mp .mp-intezet {
-  display: block; position: absolute; top: 15px; left: 0;
-  width: clamp(160px, 18vw, 224px); aspect-ratio: 2 / 1;
+  display: block; position: absolute; top: 20px; left: 0;
+  width: calc(0.7 * clamp(160px, 18vw, 224px));
+}
+.mp-intezet .mp-kiado {
+  display: block; margin-left: 4.4%;
+  font: 450 14px/1.35 var(--szoveg); text-align: left;
+}
+/* A 616 × 302 képen a balra tolt logó körül 448 × 224 képpontot mutatunk. */
+.mp-intezet-logo {
+  display: block; position: relative; aspect-ratio: 2 / 1;
   overflow: hidden; mix-blend-mode: multiply;
 }
 .mp-intezet img {
@@ -244,7 +251,8 @@ body :focus-visible { outline: 2px solid var(--borvoros); outline-offset: 3px; }
 @media (max-width: 730px) {
   :root { --szelesseg: min(calc(100% - 34px), 580px); }
   .mp-eszkozok { justify-content: space-between; gap: 10px; font-size: 14px; }
-  .mp .mp-intezet { position: relative; top: auto; width: min(40vw, 168px); min-width: 0; }
+  .mp .mp-intezet { position: relative; top: auto; width: calc(0.7 * min(40vw, 168px)); min-width: 0; }
+  .mp-intezet .mp-kiado { font-size: 13px; }
   .mp-eszkozok > div { flex-shrink: 0; white-space: nowrap; gap: 5px; }
   .mp .mp-gomb { font-size: 14px; padding: 8px 10px; }
   .mp-felirat strong { font-size: clamp(21px, 6.8vw, 32px); letter-spacing: .16em; padding-left: .16em; }
